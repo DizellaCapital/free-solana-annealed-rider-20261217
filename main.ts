@@ -149,7 +149,8 @@ await runBars({
         buyTier(s, 1250n, 'fast');
       }
     }
-    // Min-trades guardrail insurance late in the scored window.
+    // Min-trades guardrail insurance late in the scored window: tiny 2% slices
+    // so a quiet final still clears 8 trades instead of ranking last.
     const scoredSeq = state.seq - state.warmupBars;
     if ((scoredSeq === 56 || scoredSeq === 64) && ordersSent + orders.length < 8) {
       for (const s of symbols) {
